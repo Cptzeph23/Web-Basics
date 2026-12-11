@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="eng">
+    <head>
+        <title>Semantic HTML</title>
+
+        <style>
+            .logo {
+                text-align: left;
+                text-decoration: underline;
+                font-style: italic;
+                margin-left: 30px;
+
+            }
+            .header {
+                background-color: black;
+                margin-right: 20px;
+                margin-left: 30px;
+                margin-top: auto;
+                margin-bottom: 3%;
+                color: greenyellow;
+                display: flex;
+                position: absolute;
+
+            }
+          
+            navlinks {
+                text-align: right;
+                justify-content: right;
+                justify-items: right;
+            }
+
+
+            #main {
+                background-color: rgb(228, 226, 226);
+            }
+
+            footer {
+                background: linear-gradient(135deg, #ff0303, #0400ff);
+                color: white;
+                text-align: center;
+                margin-bottom: 2%;
+                padding: 20px;
+                margin: 20px;
+            }
+            .container {
+                display: flex;
+                background-color: bisque;
+                flex-direction: row;
+                padding: 20px;
+                
+            }
+            .card1 {
+                padding: 30px;
+                background-color: aqua;
+                margin: 30px;
+                border-radius: 50%;
+            }
+              .card2 {
+                padding: 30px;
+                background-color: rgb(0, 51, 255);
+                margin: 30px;
+                border-radius: 10%;
+            }
+              .card3 {
+                padding: 30px;
+                background-color: rgb(47, 255, 0);
+                margin: 30px;
+                border-radius: 20%;
+            }
+              .card4 {
+                padding: 30px;
+                background-color: rgb(255, 0, 157);
+                margin: 30px;
+            }
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+                background-color: darkcyan;
+                margin-top: 20px;
+                padding: 30px;
+                margin-left: 30px;
+                margin-right: 30px;
+                margin-bottom: 20px;
+                border-radius: 30px;
+
+            }
+            .grid div {
+                background-color: burlywood;
+                padding: 30px;
+                gap: 30px;
+                border-radius: 30px;
+                border: dashed rgb(151, 255, 71);
+                height: 100px;
+                width: 400px;
+                
+                
+            }
+            .grid :hover {
+                background-color: coral;
+                transition-duration: 20ms;
+            }
+            .hero {
+                background-color: aqua;
+                background-image: url("images/city7.jpg");
+                background-size: cover;
+                background-repeat: no-repeat;
+                color: rgb(250, 1, 1);
+                text-align: center;
+                padding: 100px 20px;
+            }
+            .site-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 30px;
+                background-color: rgb(0, 0, 0);
+                position: static;
+            }
+            .logo1 {
+                color: white;
+                font-size: 1.5rem;
+                font-weight: bolder;
+                text-decoration: none;
+            }
+            .navbar1 {
+                color: white;
+                text-decoration: none;
+                gap: 35px;
+                display: flex;
+
+            }
+            .navbar1 a {
+                color: white;
+                font-weight: bold;
+            }
+            .navbar1:hover {
+                color: #0400ff;
+                
+            }
+
+
+           
+
+        </style>
+    </head>
+
+    <body>
+        <header class="site-header">
+            <a href="#" class="logo1">ABC COmpany</a>
+               
+            <nav class="navbar1">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+
+            </nav>
+        </header>
+
+        <main id="main">
+
+            <div class="hero">
+                <h1>ABC Company</h1>
+                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Laudantium numquam dolor labore
+                     id accusamus mollitia libero veritatis voluptatem? Placeat laborum exercitationem animi
+                      natus fugiat! Dolorum ipsam deserunt minus itaque accusamus!</p>
+                      <button type="button"><a href="index.html">Contact Us</a></button>
+
+            </div>
+            <section class="section">
+                <h2>Welcome To ABC Company</h2>
+                <p>This is the main section</p>
+            </section>
+            <article>
+                <h3>Latest Post</h3>
+                <p>This is independent piece of content</p>
+            </article>
+
+            <aside>
+                <p>A side note or related links</p>
+            </aside>
+
+            <div class="div">
+                <h2>This is a Division</h2>
+            </div>
+            <div>
+                <h2>This is another Division</h2>
+            </div>
+
+            <div class="container">
+                <div class="card1"><h3>Card 1</h3></div>
+                <div class="card2"> <h3>Card 2</h3></div>
+                <div class="card3"> <h3>Card 3</h3></div>
+                <div class="card4"> <h3>Card 4</h3></div>
+
+            </div>
+
+            <div class="grid">
+                <div>Div 1</div>
+                <div> Div 2</div>
+                <div>Div 3</div>
+                <div>div 4</div>
+                <div><h3>Div 5</h3></div>
+                <div> <h3>Div 6</h3></div>
+            </div>
+
+
+
+        </main>
+        <footer>
+            <p>&copy; 2026 Certified</p>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+    <html lang="en"> 
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>DOM Manipulation Example</title>
+
+        <style>
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                background: #f4f6f8;
+                margin: 0;
+            }
+            .count {
+                font-size: 4rem;
+                margin: 10px 0 20px;
+                font-weight: bold;
+
+            }
+            .count.positive {
+                color: #2e7d32;
+
+            }
+            .count.negative {
+                color: #c62828;
+            }
+            .butons {
+                display: flex;
+                gap: 10px;
+                justify-content: center;
+            }
+            button {
+                font-size: 1.2rem;
+                padding: 10px 20px;
+                border: none;
+                border-radius: 15px;
+                background: #1e3a5f;
+                color: white;
+                cursor: pointer;
+                transition: transform 0.15s;
+            }
+            button:hover {
+                transform: translateY(-2px);
+            }
+        </style>
+    </head>
+
+<body>
+    <h1 id="title">Hello, DOM!</h1>
+    <p class="note">First note.</p>
+    <p class="note">Second note.</p>
+
+    <ul id="list">
+        <li>One</li>
+        <li>Two</li>
+    </ul>
+
+
+
+    <main>
+        <h1>Counter</h1>
+        <p class="count" id="count">0</p>
+
+        <div class="buttons">
+            <button id="minus">-</button>
+            <button id="reset">reset</button>
+            <button id="plus">+</button>
+        </div>
+    </main>
+
+
+    <script src="DOM.js"></script>
+
+    <script>
+        let count = 0;
+
+        const countDisplay = document.querySelector('#count');
+        const plusButton = document.querySelector('#plus');
+        const resetButton = document.querySelector('#reset');
+        const minusButton = document.querySelector('#minus');
+
+        function render()  {
+            countDisplay.textContent = count;
+            countDisplay.classList.toggle("positive", count > 0);
+            countDisplay.classList.toggle("negative", count < 0);
+        }
+        plusButton.addEventListener("click", () => {
+            count++;
+            render();
+        });
+        minusButton.addEventListener("click", () => {
+            count--;
+            render();
+        });
+        resetButton.addEventListener("click", () => {
+            count = 0;
+            render();
+        })
+        render();
+    </script>
+
+   
+</body>
+</html>  
