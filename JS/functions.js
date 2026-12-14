@@ -69,3 +69,6 @@ console.log(hypotenuse(3,5));
 // 1. write isPrime(n) that return true if n is a prime number
 //2. write max(a, b) that return the largest of the two numbers - without using Math.max
 //3. write celsiusToFahrenheit(c) and test it with 0, 37 and 100
+
+
+
