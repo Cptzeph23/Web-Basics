@@ -92,4 +92,119 @@ console.log(account.transactions.length);
 3. Encapsulation
 4. Polymorphism
 */
-+- n
+
+// GETTERS AND SETTERS
+
+// is a property of class from outside but runs code when you read or write
+
+class Temperature {
+    constructor(celsius) {
+        this.celsius = celsius;
+    }
+    get farenheit() {                     // read temperature
+        return this.celsius * 9/5 + 32;
+    }
+    set farenheit(value) {                // write temperature
+        this.celsius = (value - 32) *5/9 
+    }
+}
+const temp = new Temperature(25);
+console.log(temp.farenheit);
+temp.farenheit = 212;
+console.log(temp.celsius);
+
+
+// !. Inheritance
+// inheritance is an attribute of OOP that allows the properties of a child class inherit the properties of a parent class
+// keyword 'extends' defines inheritance 
+// keword 'super' initializes attributes of the parent
+
+class Animal {
+    constructor(name) {
+        this.name = name;
+    }
+    eat() {
+        console.log(`${this.name} is eating!`);
+
+    }
+    speak() {
+        console.log(`${this.name} makes a sound`);
+    }
+}
+class Dog extends Animal {
+    constructor(name, breed){
+        super(name);
+        this.breed = breed
+    }
+    fetch() {
+        console.log(`${this.name} fetches the ball`);
+    }
+}
+const rex = new Dog("Rex", "German Shephered");
+rex.eat();
+rex.speak();
+rex.fetch();
+
+//Method Overriding
+// this is having the same exact methods of a parent class as a child class but giving the different attribute in the child class
+
+class Dog1 extends Animal{
+    speak() {
+        console.log(`${this.name} is barking: woof! woof!`);
+
+    }
+
+}
+class Cat extends Animal {
+    speak() {
+        super.speak();          // will run the parent version
+        console.log(`${this.name} meows!`); // will overite the parent and give its own
+    }
+}
+ new Dog1("Bosco").speak();
+ new Cat("Misky").speak();
+
+
+
+ //Polymorphism 
+ // - this means many forms  - diffrent classes respond to the same method call in their own way. 
+class Shape {
+    area() {
+        throw new Error("subclasses MUST implement area()");
+    }
+    describe() {
+        return `${this.constructor.name} with area ${this.area().toFixed(2)}`;
+    }
+ }
+class Circle extends Shape {
+    constructor(radius) {
+        super();
+        this.radius = radius;
+    }
+    area(){
+        return Math.PI * this.radius * this.radius;
+    }
+ }
+ class Rectangle extends Shape {
+    constructor(width, height) {
+        super();
+        this.width = width;
+        this.height = height;
+    }
+    area() {
+        return this.width * this.height;
+    }
+ }
+class Square extends Rectangle {
+    constructor(side){
+        super(side, side);
+    }
+}
+const shapes = [new Circle(3), new Rectangle(4,5), new Square(6)];
+
+for (const shape of shapes) {
+    console.log(shape.describe());
+}
+const totalArea = shapes.reduce((sum, s) => sum + s.area(), 0);
+console.log(totalArea.toFixed(2));
+
