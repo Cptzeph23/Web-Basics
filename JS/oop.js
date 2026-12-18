@@ -208,3 +208,83 @@ for (const shape of shapes) {
 const totalArea = shapes.reduce((sum, s) => sum + s.area(), 0);
 console.log(totalArea.toFixed(2));
 
+
+
+
+
+//Encapsultion
+// Encapsulation means keeping an object's internal data hidden, and allowing access only through well-defined methods. 
+// example: -- Think of a car you can use pedal wheels, not the fuel injectors. 
+
+// Private fields 
+// in OOP a name beginning with # means it is private. 
+class SafeAccount {
+    #balance = 0;
+    #history = []; 
+    constructor(owner, inital = 0) {
+
+        this.owner = owner;
+        if (inital > 0) this.deposit(inital);
+    }
+    deposit(amount) {
+        if (amount <= 0) throw new Error("Deposit amount MUST be positive");
+        this.#balance += amount;
+        this.#record("deposit", amount);
+    }
+    withdraw(amount) {
+        if (amount <= 0) throw new Error("Withdrawal must be positive");
+        if (amount > this.#balance) throw new Error("Insufficient funds");
+        
+        this.#balance -= amount;
+        this.#record("withdraw", amount);
+    }
+    get balance() {
+        return this.#balance;
+    }
+    get history() {
+        return [...this.#history];
+    }
+    #record(type, amount) {
+        this.#history.push({ type, amount });
+    }
+}
+const acc = new SafeAccount("Michael Ouma", 5000)
+acc.deposit(200);
+acc.withdraw(800);
+console.log(acc.balance);
+console.log(acc.history);
+
+acc.balance = 2000
+console.log(acc.balance)
+
+
+// Abstraction 
+// this means exposing a simple interface and hiding the complicated details. (Data Hiding). 
+// This helps split code accross files. 
+
+export class SafeAccount {
+    #balance = 0;
+
+    constructor(owner) {
+        this.owner = owner
+
+    }
+    deposit(amount) {
+        if (amount <= 0) throw new Error("Deposit must be positive");
+        this.#balance += amount;
+    }
+    withdraw(amount) {
+        if (amount > this.#balance) throw new Error("Insufficient Funds");
+        this.#balance -= amount;
+    }
+    get balance() {
+        return this.#balance;
+    }
+}
+export const BANK_NAME = "ABC Bank";
+
+
+
+
+
+
